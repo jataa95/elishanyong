@@ -2,13 +2,13 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { Enquire } from "@/components/Enquire";
 import { Film } from "@/components/Film";
+import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Lit } from "@/components/Lit";
 import { Nav } from "@/components/Nav";
 import { Reading } from "@/components/Reading";
-import { Signature } from "@/components/Signature";
 import { Picture, Viewer, WorkButton } from "@/components/Viewer";
-import { getWork, order, sections, site, spec, type WorkId } from "@/content/site";
+import { getWork, order, site, spec, type WorkId } from "@/content/site";
 
 const hung: WorkId[] = ["yellow", "refuge", "shape", "dahl"];
 
@@ -181,16 +181,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="footer" data-tone="night">
-        <Signature className="footer__sig" />
-        <div className="footer__row">
-          <p>© 2026 {site.name}. All works and images belong to the artist.</p>
-          <nav aria-label="Footer">
-            {sections.map((s) => <a key={s.id} href={`#${s.id}`}>{s.label}</a>)}
-          </nav>
-          <p><a href="https://ojdzn.vercel.app" target="_blank" rel="noreferrer">Site by oj.dzn</a></p>
-        </div>
-      </footer>
+      <Footer />
     </Viewer>
   );
 }
