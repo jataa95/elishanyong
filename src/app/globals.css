@@ -62,9 +62,10 @@ figcaption { margin-top: 0.7rem; }
 .hero { position: relative; height: 100svh; min-height: 36rem; overflow: hidden; }
 .hero__stage { --x: 58%; --y: 30%; --glow: 62vh; position: absolute; inset: 0 0 0 auto; width: min(56vw, 105svh); animation: strike 2.6s var(--out); -webkit-mask: linear-gradient(90deg, transparent, #000 24%); mask: linear-gradient(90deg, transparent, #000 24%); }
 @keyframes strike { from { --glow: 0px; } }
-.hero__stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
-.hero__dim { filter: brightness(0.3) saturate(0.7); }
-.hero__lit { -webkit-mask: radial-gradient(circle var(--glow) at var(--x) var(--y), #000 12%, rgb(0 0 0 / 0.72) 42%, transparent); mask: radial-gradient(circle var(--glow) at var(--x) var(--y), #000 12%, rgb(0 0 0 / 0.72) 42%, transparent); }
+.hero__stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle var(--glow) at var(--x) var(--y), transparent 18%, rgb(14 21 18 / 0.34) 55%, rgb(14 21 18 / 0.76)); }
+.hero .film { position: absolute; inset: 0; aspect-ratio: auto !important; }
+.hero .film video { object-position: 60% 30%; }
+.hero .film button { z-index: 1; left: auto; right: var(--gut); bottom: 7.5rem; }
 .hero__text { position: absolute; left: var(--gut); bottom: clamp(2rem, 6vh, 4rem); pointer-events: none; }
 .hero h1 { font-size: clamp(5rem, 15.2vw, 17rem); line-height: 0.82; letter-spacing: -0.035em; }
 .hero h1 span { display: block; }
@@ -196,7 +197,7 @@ figcaption { margin-top: 0.7rem; }
   .nav__links { display: none; }
   .nav__toggle { display: block; }
   .hero__stage { --glow: 48vh; inset: 0 0 auto; width: 100%; height: 74svh; -webkit-mask: linear-gradient(#000 62%, transparent); mask: linear-gradient(#000 62%, transparent); }
-  .hero__stage img { object-position: 72% 10%; }
+  .hero .film button { bottom: auto; top: 5.2rem; }
   .hero h1 { font-size: min(25vw, 15svh); }
   .hero__line { font-size: 1.0625rem; margin-top: 2.2rem; padding-right: var(--gut); }
   .hero__text { bottom: 1.6rem; }
@@ -209,9 +210,9 @@ figcaption { margin-top: 0.7rem; }
   .ontology { padding: 0; }
   .ontology > div { padding: 0 var(--gut); }
   .yellow { padding: 0; }
-  .yellow .picture { order: -1; }
+  .yellow > .picture { order: -1; }
   .yellow__text { padding: 0 var(--gut); }
-  .yellow__text figure { max-width: 17rem; justify-self: end; }
+  .yellow__text .picture { max-width: 17rem; justify-self: end; }
   .shape .picture { order: 0; grid-column: 1; }
   .stages { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); scroll-padding-inline: var(--gut); }
   .stages li { flex: 0 0 68vw; scroll-snap-align: start; }
@@ -233,5 +234,5 @@ figcaption { margin-top: 0.7rem; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .hero__dim { filter: none; }
+  .hero__stage::after { display: none; }
 }

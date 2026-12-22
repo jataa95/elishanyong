@@ -62,10 +62,7 @@ export default function Home() {
           <article className="yellow">
             <div className="yellow__text">
               <div><Caption id="yellow" /></div>
-              <figure>
-                <Film name="yellow" w={720} h={958} label="The artist painting the face in Yellow Ambitions" />
-                <figcaption>Working on the face.</figcaption>
-              </figure>
+              <Picture id="yellow" view={1} sizes="(max-width: 820px) 70vw, 28vw" />
             </div>
             <Picture id="yellow" sizes="(max-width: 820px) 100vw, 62vw" />
           </article>

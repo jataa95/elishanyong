@@ -62,7 +62,7 @@ export function Viewer({ children }: { children: ReactNode }) {
                 const key = e.detail === 0;
                 setZoom(zoom ? null : key ? [50, 30] : [((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100]);
               }}>
-              <Image key={v.src} src={v.src} alt={v.alt} width={v.w} height={v.h} sizes={zoom ? "200vw" : "80vw"} quality={85}
+              <Image key={v.src} src={v.src} alt={v.alt} width={v.w} height={v.h} sizes={zoom ? "200vw" : "80vw"}
                 style={zoom ? { transform: "scale(2.5)", transformOrigin: `${zoom[0]}% ${zoom[1]}%` } : undefined} />
             </button>
             <div className="viewer__bar">

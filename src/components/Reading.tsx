@@ -20,7 +20,7 @@ export function Reading() {
   return (
     <article className="reading">
       <div className="reading__frame">
-        <Image src={v.src} alt={v.alt} width={v.w} height={v.h} sizes="(max-width: 820px) 200vw, 110vw" quality={85}
+        <Image src={v.src} alt={v.alt} width={v.w} height={v.h} sizes="(max-width: 820px) 200vw, 110vw"
           style={n ? { transform: "scale(2.7)", transformOrigin: `${n.at[0]}% ${n.at[1]}%` } : undefined} />
       </div>
       <div className="reading__text">
